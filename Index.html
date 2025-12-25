@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Manager | Portfolio Project</title>
+
+<style>
+:root{
+  --primary:#1a73e8;
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --text:#222;
+}
+
+body.dark{
+  --bg:#121212;
+  --card:#1e1e1e;
+  --text:#f5f5f5;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* Navbar */
+nav{
+  background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav h2{ margin:0; }
+
+.toggle{
+  cursor:pointer;
+  font-size:14px;
+  background:#fff;
+  color:#000;
+  padding:6px 10px;
+  border-radius:20px;
+}
+
+/* App Card */
+.app{
+  width:420px;
+  background:var(--card);
+  margin:40px auto;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.input-row{
+  display:flex;
+  gap:10px;
+}
+
+input{
+  flex:1;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:10px 14px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.addBtn{
+  background:var(--primary);
+  color:white;
+}
+
+.addBtn:hover{ opacity:0.9; }
+
+.filters{
+  margin:15px 0;
+  display:flex;
+  gap:10px;
+}
+
+.filters button{
+  flex:1;
+  background:#e0e0e0;
+}
+
+.filters .active{
+  background:var(--primary);
+  color:white;
+}
+
+/* Empty State */
+#empty{
+  text-align:center;
+  color:gray;
+  margin-top:30px;
+}
+
+/* Task Card */
+.task{
+  background:#fff4a3;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  animation:slideIn 0.4s ease;
+}
+
+.task.completed{
+  background:#b4ffb4;
+  text-decoration:line-through;
+}
+
+.task button{
+  margin-top:6px;
+  margin-right:5px;
+  font-size:12px;
+}
+
+@keyframes slideIn{
+  from{ opacity:0; transform:translateX(50px); }
+  to{ opacity:1; transform:translateX(0); }
+}
+
+/* Modal */
+#modalBg{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+#modal{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  width:300px;
+  transform:scale(0.6);
+  transition:0.3s;
+}
+
+#modal.show{ transform:scale(1); }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>📝 Task Manager</h2>
+  <div class="toggle" onclick="toggleTheme()">🌙 Dark Mode</div>
+</nav>
+
+<div class="app">
+  <div class="input-row">
+    <input id="taskIn" placeholder="What needs to be done?" />
+    <button class="addBtn" onclick="addTask()">Add</button>
+  </div>
+
+  <div class="filters">
+    <button class="fbtn active" onclick="filterTasks('all',this)">All</button>
+    <button class="fbtn" onclick="filterTasks('pending',this)">Pending</button>
+    <button class="fbtn" onclick="filterTasks('completed',this)">Completed</button>
+  </div>
+
+  <div id="list"></div>
+  <div id="empty">No tasks yet. Add your first task 🚀</div>
+</div>
+
+<!-- Edit Modal -->
+<div id="modalBg">
+  <div id="modal">
+    <h3>Edit Task</h3>
+    <input id="editIn" style="width:100%">
+    <br><br>
+    <button onclick="saveEdit()">Save</button>
+    <button onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
